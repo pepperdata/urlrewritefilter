@@ -34,6 +34,12 @@
  */
 package org.tuckey.web.filters.urlrewrite;
 
+import java.io.IOException;
+import java.lang.reflect.InvocationTargetException;
+import java.util.ArrayList;
+import java.util.List;
+
+
 import org.tuckey.web.filters.urlrewrite.extend.RewriteMatch;
 import org.tuckey.web.filters.urlrewrite.substitution.BackReferenceReplacer;
 import org.tuckey.web.filters.urlrewrite.substitution.ChainedSubstitutionFilters;
@@ -222,6 +228,10 @@ public class RuleBase implements Runnable {
             for (int i = 0; i < runsSize; i++) {
                 Run run = (Run) runs.get(i);
                 lastRunMatch = run.execute(hsRequest, hsResponse, matcher, lastConditionMatch, chain);
+                // if we've already sent off the response, don't bother running anything else
+                if (hsResponse.isCommitted()) {
+                    break;
+                }
             }
         }
 

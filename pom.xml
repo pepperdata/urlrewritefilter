@@ -3,7 +3,7 @@
 
     <modelVersion>4.0.0</modelVersion>
     <groupId>org.tuckey</groupId>
-    <artifactId>urlrewritefilter</artifactId>
+    <artifactId>urlrewritefilter-pepperdata</artifactId>
     <packaging>jar</packaging>
     <version>5.1.3</version>
     <name>UrlRewriteFilter</name>
