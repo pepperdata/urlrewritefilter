@@ -34,13 +34,10 @@
  */
 package org.tuckey.web.filters.urlrewrite;
 
-import javax.servlet.ServletException;
-
 import junit.framework.TestCase;
 import org.tuckey.web.filters.urlrewrite.utils.Log;
 import org.tuckey.web.testhelper.MockFilterConfig;
 import org.tuckey.web.testhelper.MockServletContext;
-import org.tuckey.web.filters.urlrewrite.utils.Log;
 
 import jakarta.servlet.ServletException;
 
